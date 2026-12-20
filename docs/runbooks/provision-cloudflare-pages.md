@@ -10,7 +10,14 @@ other branches, `main` included, get preview deployments.
   [can't clone a SHA-256 repo](https://developers.cloudflare.com/pages/platform/known-issues/).
   In a fresh clone, `git rev-parse --show-object-format` prints `sha1`.
 - jenniferbazar.com is an active zone in the same Cloudflare account.
-- The `release` branch exists. The first [release](release.md) creates it.
+- The `release` branch exists. To connect Cloudflare without publishing
+  anything, start it at the repo's first commit, which has no `public/`. An
+  empty orphan branch wouldn't work: it shares no history with `main`, so
+  `release` could never fast-forward.
+
+  ```sh
+  git push origin "$(git rev-list --max-parents=0 origin/main):refs/heads/release"
+  ```
 
 ## Steps
 
@@ -20,7 +27,9 @@ other branches, `main` included, get preview deployments.
    command empty, and set the build output directory to `public`.
 3. In the project, under **Custom domains**, add `jenniferbazar.com`.
    Cloudflare creates the DNS record.
-4. In the jenniferbazar.com zone, check that Cloudflare isn't blocking AI
+4. [Release](release.md). Until then the production build has no `public/` to
+   deploy, so expect it to fail.
+5. In the jenniferbazar.com zone, check that Cloudflare isn't blocking AI
    crawlers or managing `robots.txt`. The site is meant to be read by LLMs.
 
 ## Post-checks

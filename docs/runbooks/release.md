@@ -6,8 +6,7 @@ commit already on `main`.
 
 ## Pre-checks
 
-- The changes about to go live are the ones intended (for the first release,
-  when `release` doesn't exist yet, that is everything on `main`):
+- The changes about to go live are the ones intended:
 
   ```sh
   git fetch origin && git log --oneline origin/release..origin/main
