@@ -24,7 +24,10 @@ placeholder that search engines and LLMs can read correctly.
   search snippet or an inference. The commit that adds a claim links its source.
 - Cloudflare (DNS and Pages) is changed only by Tim.
 - **`release` is production, and moves only when Tim asks for a release.**
-  Merging to `main` is not a release.
+  Merging to `main` is not a release. A release never uses the PR's merge
+  button ([runbook](docs/runbooks/release.md)).
+- `main` and `release` change only through PRs; rulesets enforce it, for
+  everyone ([GitHub configuration](docs/current-state/github.md)).
 
 ## Principles
 
@@ -47,8 +50,8 @@ found: `public/_headers` and `functions/robots.txt.js`, a Cloudflare Pages
 Function, keep crawlers off every `pages.dev` address. They go by hostname, so
 the same files are right on every branch.
 
-Work merges to `main` early, in short-lived branches. Production is the
-`release` branch, fast-forwarded to `main` on purpose
+Work merges to `main` early, in short-lived branches, squash-merged.
+Production is the `release` branch, fast-forwarded to `main` on purpose
 ([runbook](docs/runbooks/release.md)).
 
 ## When to read what
@@ -60,4 +63,5 @@ needed for is inlined, so the common case needs no read.
 | --- | --- | --- |
 | [`docs/adr/README.md`](docs/adr/README.md) | Writing or revising an ADR | The changelog goes directly after the header, newest row last |
 | [`docs/runbooks.md`](docs/runbooks.md) | Before a change a runbook covers | Runbooks are listed by kind: operational, maintenance, provisioning |
+| [`docs/current-state/github.md`](docs/current-state/github.md) | Changing repo settings or rulesets | Rerun `export-github.sh` and commit the diff |
 | [`docs/runbooks/change-a-template-derived-file.md`](docs/runbooks/change-a-template-derived-file.md) | Changing a file this repo copied from the template | The PR body gets a `## Template change` section: the gap, the change, and whether it might suit every repo |
