@@ -23,6 +23,8 @@ placeholder that search engines and LLMs can read correctly.
 - **Every claim about Dr. Bazar has a public source that was read**, not a
   search snippet or an inference. The commit that adds a claim links its source.
 - Cloudflare (DNS and Pages) is changed only by Tim.
+- **`release` is production, and moves only when Tim asks for a release.**
+  Merging to `main` is not a release.
 
 ## Principles
 
@@ -41,6 +43,10 @@ python3 -m http.server -d public   # preview at http://localhost:8000
 ## Architecture
 
 `public/` is the site, served as is; nothing outside it is published.
+
+Work merges to `main` early, in short-lived branches. Production is the
+`release` branch, fast-forwarded to `main` on purpose
+([runbook](docs/runbooks/release.md)).
 
 ## When to read what
 

@@ -10,6 +10,7 @@ Running the system day to day, and responding when something happens.
 
 | Runbook | For |
 | --- | --- |
+| [Release to production](runbooks/release.md) | Publishing what is on `main` to jenniferbazar.com |
 
 ## Maintenance
 

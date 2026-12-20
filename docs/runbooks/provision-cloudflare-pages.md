@@ -1,7 +1,8 @@
 # Provision Cloudflare Pages
 
 Provisioning. For creating the Cloudflare Pages project that serves
-jenniferbazar.com. Cloudflare watches this repo and publishes `main`.
+jenniferbazar.com. Cloudflare watches this repo: `release` is production, and
+other branches, `main` included, get preview deployments.
 
 ## Pre-checks
 
@@ -9,12 +10,13 @@ jenniferbazar.com. Cloudflare watches this repo and publishes `main`.
   [can't clone a SHA-256 repo](https://developers.cloudflare.com/pages/platform/known-issues/).
   In a fresh clone, `git rev-parse --show-object-format` prints `sha1`.
 - jenniferbazar.com is an active zone in the same Cloudflare account.
+- The `release` branch exists. The first [release](release.md) creates it.
 
 ## Steps
 
 1. In the Cloudflare dashboard, create a Pages project connected to this Git
    repository. Choose Pages, not Workers.
-2. Set the production branch to `main`, leave the framework preset and build
+2. Set the production branch to `release`, leave the framework preset and build
    command empty, and set the build output directory to `public`.
 3. In the project, under **Custom domains**, add `jenniferbazar.com`.
    Cloudflare creates the DNS record.
