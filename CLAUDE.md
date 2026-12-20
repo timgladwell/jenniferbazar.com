@@ -29,7 +29,7 @@ placeholder that search engines and LLMs can read correctly.
 ## Principles
 
 1. **Plain HTML and CSS while the site is one page.** No build step,
-   framework, JavaScript or dependencies.
+   framework, client-side JavaScript or dependencies.
 2. **The page's facts appear in more than one place.** The visible text, the
    `<meta>` descriptions and the JSON-LD in `public/index.html` must agree, so
    change them together.
@@ -42,7 +42,10 @@ python3 -m http.server -d public   # preview at http://localhost:8000
 
 ## Architecture
 
-`public/` is the site, served as is; nothing outside it is published.
+`public/` is the site, served as is. Only jenniferbazar.com is meant to be
+found: `public/_headers` and `functions/robots.txt.js`, a Cloudflare Pages
+Function, keep crawlers off every `pages.dev` address. They go by hostname, so
+the same files are right on every branch.
 
 Work merges to `main` early, in short-lived branches. Production is the
 `release` branch, fast-forwarded to `main` on purpose

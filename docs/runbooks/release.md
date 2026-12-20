@@ -12,7 +12,7 @@ commit already on `main`.
   git fetch origin && git log --oneline origin/release..origin/main
   ```
 
-- The preview of `main` in the Cloudflare Pages project looks right.
+- The preview of `main`, https://main.jenniferbazar-com.pages.dev, looks right.
 
 ## Steps
 
