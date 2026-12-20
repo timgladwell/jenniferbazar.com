@@ -25,6 +25,7 @@ Creating or recreating something.
 
 | Runbook | For |
 | --- | --- |
+| [Provision Cloudflare Pages](runbooks/provision-cloudflare-pages.md) | Creating the Pages project and its custom domain |
 
 ## Retired
 
