@@ -1,0 +1,7 @@
+# Only jenniferbazar.com is meant to be found. Every pages.dev address stays
+# out of search; functions/robots.txt.js turns crawlers away from the same ones.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
