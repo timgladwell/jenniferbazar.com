@@ -10,5 +10,9 @@ const ELSEWHERE =
 
 export const onRequestGet = ({ request }) =>
   new Response(new URL(request.url).hostname === "jenniferbazar.com" ? PRODUCTION : ELSEWHERE, {
-    headers: { "Content-Type": "text/plain; charset=utf-8" },
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      // Cloudflare otherwise caches robots.txt, and serves the old one after a deploy.
+      "Cache-Control": "no-store",
+    },
   });
