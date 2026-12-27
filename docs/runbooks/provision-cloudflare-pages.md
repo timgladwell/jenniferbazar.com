@@ -2,7 +2,8 @@
 
 Provisioning. For creating the Cloudflare Pages project that serves
 jenniferbazar.com and staging.jenniferbazar.com. Cloudflare watches this repo:
-`release` is production, `staging` is staging, and no other branch is built.
+`release` is production, `staging` is staging, and only other branches named
+`staging*` get a preview.
 
 ## Pre-checks
 
@@ -21,8 +22,11 @@ jenniferbazar.com and staging.jenniferbazar.com. Cloudflare watches this repo:
    repository. Choose Pages, not Workers.
 2. Set the production branch to `release`, leave the framework preset and build
    command empty, and set the build output directory to `public`. Set preview
-   deployments to custom branches, including only `staging`, so that work in
+   deployments to custom branches, including only `staging*`, so that work in
    progress has no public copy.
+   Press Shift-Enter after typing `staging*`, then save and reload to check it
+   stuck. The form can save an empty list, and then staging stops building
+   with no error.
 3. In the project, under **Custom domains**, add `jenniferbazar.com`.
    Cloudflare creates the DNS record. Don't add `www` here: a redirected
    hostname never passes Pages' verification, and stays "Verifying".
