@@ -18,7 +18,8 @@ that make it work are in [GitHub configuration](../current-state/github.md).
   git fetch origin && git log --oneline origin/release..origin/main
   ```
 
-- The preview of `main`, https://main.jenniferbazar-com.pages.dev, looks right.
+- This exact commit was [deployed to staging](deploy-to-staging.md) and looks
+  right there.
 
 ## Steps
 
