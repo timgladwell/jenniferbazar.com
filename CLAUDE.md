@@ -24,8 +24,8 @@ placeholder that search engines and LLMs can read correctly.
   search snippet or an inference. The commit that adds a claim links its source.
 - Cloudflare (DNS and Pages) is changed only by Tim.
 - **`release` is production, and moves only when Tim asks for a release.**
-  Merging to `main` is not a release. A release never uses the PR's merge
-  button ([runbook](docs/runbooks/release.md)).
+  Merging to `main` is not a release. PRs into `release` come only from
+  `main` ([runbook](docs/runbooks/release.md)).
 - `main` and `release` change only through PRs; rulesets enforce it, for
   everyone ([GitHub configuration](docs/current-state/github.md)).
 
@@ -42,6 +42,7 @@ placeholder that search engines and LLMs can read correctly.
 ```sh
 python3 -m http.server -d public   # preview at http://localhost:8000
 ./deploy-staging.sh                # put this commit on staging.jenniferbazar.com
+./release.sh                       # release main to production, only when Tim asks
 ```
 
 ## Architecture
@@ -51,8 +52,8 @@ found: `public/_headers` and `functions/robots.txt.js`, a Cloudflare Pages
 Function, keep staging and every `pages.dev` address out of search. They go by
 hostname, so the same files are right on every branch.
 
-Work merges to `main` early, in short-lived branches, squash-merged.
-Production is the `release` branch, fast-forwarded to `main` on purpose
+Work merges to `main` early, in short-lived branches. Production is the
+`release` branch, which `main` is merged into on purpose
 ([runbook](docs/runbooks/release.md)).
 
 ## When to read what

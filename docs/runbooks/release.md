@@ -3,47 +3,59 @@
 Operational. For publishing what is on `main` to jenniferbazar.com. Cloudflare
 Pages deploys production from `release`.
 
-`release` only ever fast-forwards to a commit already on `main`, so the two
-never diverge and every release is a fast-forward. GitHub's merge button can't
-do that: squash, rebase and merge commits all create new commits. So a release
-is a PR from `main` to `release`, merged by pushing its exact commits. GitHub
-accepts that push because the PR exists, and marks the PR merged. The rules
-that make it work are in [GitHub configuration](../current-state/github.md).
+A release is a PR from `main` to `release`, merged on GitHub with a merge
+commit. That commit records which `main` commit it shipped, so the next release
+holds only what is new. [`release.sh`](../../release.sh) does the steps around
+the merge.
+
+**PRs into `release` come only from `main`.** A fix or a revert goes to `main`
+first and is then released. A change made only on `release` conflicts with a
+later one, and GitHub can't restrict which branch a PR comes from.
+
+What changed in production, and when, is the repo's
+[Releases](https://github.com/timgladwell/jenniferbazar.com/releases). Each
+lists the PRs it shipped, by title; why is in the PR.
 
 ## Pre-checks
 
-- The changes about to go live are the ones intended:
+- What is on `main` is on staging, and looks right there:
 
   ```sh
-  git fetch origin && git log --oneline origin/release..origin/main
+  git fetch origin && git push --force origin origin/main:refs/heads/staging
   ```
 
-- This exact commit was [deployed to staging](deploy-to-staging.md) and looks
-  right there.
+  [Deploy to staging](deploy-to-staging.md) says what to check.
 
 ## Steps
 
 1. Open the release PR:
 
    ```sh
-   gh pr create --base release --head main --title "Release $(date +%F)" --body ""
+   ./release.sh
    ```
 
-2. Merge it by fast-forwarding `release` to `main`. **Don't use the PR's merge
-   button**: its rebase creates new commits, and `release` would no longer be
-   an ancestor of `main`.
+2. Read what the PR will ship, and merge it on GitHub. If anything reached
+   `main` after step 1, it is in the PR too: put it on staging and repeat step
+   1 first.
+3. Publish the release and its notes:
 
    ```sh
-   git push origin origin/main:refs/heads/release
+   ./release.sh
    ```
 
-   If git rejects this as a non-fast-forward, `release` has a commit that
-   `main` doesn't. Find out why; don't force it. If GitHub rejects it with
-   "Changes must be made through a pull request", `main` moved after the PR
-   was opened: refresh with `git fetch` and push again.
+   If it says `release` has changes that aren't on `main`, production is
+   already serving them. Find out what they are, and bring them to `main` or
+   undo them there.
 
 ## Post-checks
 
-- The PR shows as merged.
+- The release's notes say what changed.
 - The production deployment in Cloudflare Pages succeeded.
 - https://jenniferbazar.com shows the change.
+
+## Rolling back
+
+Cloudflare Pages can put an earlier production deployment back at once: in the
+project, **Deployments →** the earlier one **→ Rollback**. Then revert the
+change on `main` and release that, because the next release would otherwise
+bring it back.
