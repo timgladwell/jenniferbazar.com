@@ -3,7 +3,8 @@
 Provisioning. For creating the Cloudflare Pages project that serves
 jenniferbazar.com and staging.jenniferbazar.com. Cloudflare watches this repo:
 `release` is production, `staging` is staging, and only other branches named
-`staging*` get a preview.
+`staging*` get a preview. Why the settings are what they are is in
+[Cloudflare configuration](../current-state/cloudflare.md).
 
 ## Pre-checks
 
@@ -36,8 +37,10 @@ jenniferbazar.com and staging.jenniferbazar.com. Cloudflare watches this repo:
    `jenniferbazar-com.pages.dev` to `staging.jenniferbazar-com.pages.dev`, and
    keep it proxied. Until the target is changed, or if the proxy is off, the
    hostname serves production.
-5. Under **SSL/TLS → Edge Certificates**, turn on **Always Use HTTPS**. It
-   covers the whole zone, `trip.jenniferbazar.com` included.
+5. Under **SSL/TLS**, for the whole zone, `trip.jenniferbazar.com` included:
+   - **Overview:** set the encryption mode to **Full (strict)**.
+   - **Edge Certificates:** turn on **Always Use HTTPS**, and set the
+     **Minimum TLS Version** to 1.2.
 6. Redirect `www` to the apex:
    1. In DNS, add a proxied `A` record for `www` pointing at `192.0.2.1`. The
       address is reserved for documentation and answers nothing: the record
@@ -45,16 +48,19 @@ jenniferbazar.com and staging.jenniferbazar.com. Cloudflare watches this repo:
       rule is ever lost, `www` fails loudly instead of serving a second copy
       of the site.
    2. Under **Rules → Redirect Rules**, create a rule from the "Redirect from
-      WWW to root" template: hostname equals `www.jenniferbazar.com`, dynamic
-      target `concat("https://jenniferbazar.com", http.request.uri.path)`,
-      301, query string preserved.
+      WWW to root" template, as it comes: `https://www.*` to `https://${1}`,
+      301. The query string is part of what the wildcard matches, so it is
+      kept with "preserve query string" off.
 7. Turn off every Cloudflare bot and AI-crawler control in the zone: Bot Fight
    Mode, AI bot blocking, AI Crawl Control's blocks, and the managed
    `robots.txt`. The site's own `robots.txt` decides who may crawl, and
    jenniferbazar.com is meant to be open to search engines and LLMs alike.
+8. Turn on **Web Analytics** for `jenniferbazar.com`, with automatic setup.
 
 ## Post-checks
 
+- [`export-cloudflare.sh`](../current-state/export-cloudflare.sh) leaves no
+  diff in `docs/current-state/cloudflare-export/`.
 - `curl -sI https://jenniferbazar.com` returns `200`, and an unknown path
   returns `404`.
 - `curl -s https://jenniferbazar.com/robots.txt` is exactly

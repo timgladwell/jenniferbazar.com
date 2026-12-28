@@ -1,0 +1,11 @@
+{
+  "name": "jenniferbazar.com",
+  "name_servers": [
+    "chris.ns.cloudflare.com",
+    "ligia.ns.cloudflare.com"
+  ],
+  "original_registrar": "spaceship, inc. (id: 3862)",
+  "plan": "Free Website",
+  "status": "active",
+  "type": "full"
+}

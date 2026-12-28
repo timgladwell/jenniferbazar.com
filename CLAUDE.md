@@ -35,7 +35,8 @@ placeholder that search engines and LLMs can read correctly.
 ## Principles
 
 1. **Plain HTML and CSS while the site is one page.** No build step,
-   framework, client-side JavaScript or dependencies.
+   framework, client-side JavaScript or dependencies. The one exception is
+   Cloudflare Web Analytics, which Cloudflare adds as it serves the page.
 2. **The page's facts appear in more than one place.** The visible text, the
    `<meta>` descriptions and the JSON-LD in `public/index.html` must agree, so
    change them together.
@@ -69,4 +70,5 @@ needed for is inlined, so the common case needs no read.
 | [`docs/adr/README.md`](docs/adr/README.md) | Writing or revising an ADR | The changelog goes directly after the header, newest row last |
 | [`docs/runbooks.md`](docs/runbooks.md) | Before a change a runbook covers | Runbooks are listed by kind: operational, maintenance, provisioning |
 | [`docs/current-state/github.md`](docs/current-state/github.md) | Changing repo settings or rulesets | Rerun `export-github.sh` and commit the diff |
+| [`docs/current-state/cloudflare.md`](docs/current-state/cloudflare.md) | Something depends on DNS, redirects, caching or crawler access, or Tim changed a setting | Tim changes settings in the dashboard, then `export-cloudflare.sh` is rerun and the diff committed |
 | [`docs/runbooks/change-a-template-derived-file.md`](docs/runbooks/change-a-template-derived-file.md) | Changing a file this repo copied from the template | The PR body gets a `## Template change` section: the gap, the change, and whether it might suit every repo |
