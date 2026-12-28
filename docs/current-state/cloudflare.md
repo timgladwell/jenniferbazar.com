@@ -37,5 +37,5 @@ too.
 
 - **Anything about the rest of the account.** This repo is public, so the
   script names the fields it writes, and refuses to write an email address.
-- **The domain's registration.** The registrar is Spaceship, not Cloudflare.
-  Whether it renews automatically is unknown.
+- **The domain's registration.** The registrar is Spaceship, not Cloudflare,
+  and Tim manages its renewal there.
