@@ -1,0 +1,37 @@
+{
+  "build": {
+    "build_command": "",
+    "destination_dir": "public",
+    "root_dir": ""
+  },
+  "domains": [
+    "jenniferbazar-com.pages.dev",
+    "jenniferbazar.com",
+    "staging.jenniferbazar.com"
+  ],
+  "environments": {
+    "preview": {
+      "compatibility_date": "2026-12-20",
+      "compatibility_flags": [],
+      "env_var_names": []
+    },
+    "production": {
+      "compatibility_date": "2026-12-20",
+      "compatibility_flags": [],
+      "env_var_names": []
+    }
+  },
+  "name": "jenniferbazar-com",
+  "production_branch": "release",
+  "source": {
+    "owner": "timgladwell",
+    "preview_branch_excludes": [],
+    "preview_branch_includes": [
+      "staging*"
+    ],
+    "preview_deployment_setting": "custom",
+    "production_deployments_enabled": true,
+    "repo_name": "jenniferbazar.com"
+  },
+  "subdomain": "jenniferbazar-com.pages.dev"
+}

@@ -1,0 +1,22 @@
+{
+  "ai_agents": {
+    "anthropic_agent": "disabled",
+    "google_agent": "disabled",
+    "instinct": "disabled",
+    "muse": "disabled",
+    "openai_agent": "disabled"
+  },
+  "ai_bots_migration_opt_out": false,
+  "ai_bots_protection": "disabled",
+  "ai_search": "disabled",
+  "ai_training": "disabled",
+  "ai_user": "disabled",
+  "bot_preference_sync_enabled": true,
+  "cf_robots_variant": "policy_only",
+  "content_bots_protection": "disabled",
+  "crawler_protection": "disabled",
+  "enable_js": false,
+  "fight_mode": false,
+  "is_robots_txt_managed": false,
+  "using_latest_model": true
+}
