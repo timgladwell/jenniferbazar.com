@@ -64,8 +64,8 @@ jenniferbazar.com and staging.jenniferbazar.com. Cloudflare watches this repo:
 - `curl -sI https://jenniferbazar.com` returns `200`, and an unknown path
   returns `404`.
 - `curl -s https://jenniferbazar.com/robots.txt` is exactly
-  `User-agent: *` and `Allow: /`. Anything more means a Cloudflare setting is
-  adding to it.
+  `User-agent: *`, `Allow: /` and the `Sitemap:` line. Anything more means a
+  Cloudflare setting is adding to it.
 - `curl -sI https://jenniferbazar.com | grep -i x-robots-tag` prints nothing.
 - `curl -sI 'https://www.jenniferbazar.com/a?b=1' | grep -i '^location'` is
   `https://jenniferbazar.com/a?b=1`.

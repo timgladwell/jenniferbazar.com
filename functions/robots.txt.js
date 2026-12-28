@@ -4,7 +4,8 @@
 // Off production, Google and Bing may crawl on purpose: they have to fetch a
 // page to see its noindex, and can index a blocked URL they find a link to.
 // Every other crawler is turned away, LLM ones included.
-const PRODUCTION = "User-agent: *\nAllow: /\n";
+const PRODUCTION =
+  "User-agent: *\nAllow: /\n\nSitemap: https://jenniferbazar.com/sitemap.xml\n";
 const ELSEWHERE =
   "User-agent: Googlebot\nUser-agent: Bingbot\nAllow: /\n\nUser-agent: *\nDisallow: /\n";
 
