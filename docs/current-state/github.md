@@ -13,13 +13,13 @@ people can fork it and open PRs, but can't merge them.
 
 ## Merging
 
-- **`main` is squash-merged.** Each PR becomes one commit, titled by the PR,
-  with the branch's commit messages as its body.
-- **Rebase merging is allowed only so that `release` can be fast-forwarded.**
-  The `release` ruleset allows rebase and nothing else, and a fast-forward
-  push of an open PR's commits counts as a rebase merge. With only merge
-  commits allowed, GitHub rejects that push ("a merge commit must be used").
-- Merge commits are off.
+- **Only merge commits are allowed into `main` and `release`.** They keep each
+  PR's own commits, with their signatures, and GitHub signs the merge commit.
+  GitHub can't sign the copies a rebase makes. A squash would lose the
+  individual commits, and on `release` it makes the next release conflict
+  (timgladwell/violet#229).
+- The repo-level settings also allow squash and rebase. The rulesets decide for
+  `main` and `release`, and don't.
 - Branches are deleted when their PR merges. `main` survives being the head of
   a release PR, because its ruleset forbids deleting it.
 
@@ -29,15 +29,18 @@ Neither ruleset has a bypass actor, so they bind Tim too.
 
 | Ruleset | Branch | Rules |
 | --- | --- | --- |
-| Protect `main` | `main` | PR required (squash only, no approvals), no deletion, no force-push |
-| Protect `release` | `release` | PR required (rebase only, no approvals), no deletion, no force-push |
+| Protect `main` | `main` | PR required (merge commits only, no approvals, stale approvals dismissed), signed commits, no deletion, no force-push |
+| Protect `release` | `release` | The same |
 
-No approvals are required because Tim is the only collaborator, and GitHub
-doesn't let an author approve their own PR.
+- **No approvals are required**, because Tim is the only collaborator and
+  GitHub doesn't let an author approve their own PR. "Require approval of the
+  most recent reviewable push" blocks every merge for the same reason, even
+  with no approvals required.
+- **Stale approvals are dismissed** for a side effect. While a PR is open,
+  GitHub otherwise accepts a push of a hand-made merge commit for it, whatever
+  files that commit has. With this on, the files have to match the PR's.
 
-These were tested on a throwaway branch (2026-12-20, PR #1): a fast-forward
-push of a PR's head was accepted and closed the PR as merged, and a
-fast-forward push of a commit in no PR was rejected with "Changes must be made
-through a pull request".
+`staging` has no ruleset: each deploy force-pushes over the last.
 
-Signed commits aren't required, on either branch.
+The oldest commits, up to `ef0c3d8`, are unsigned. Both branches already
+contain them.
