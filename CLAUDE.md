@@ -26,8 +26,11 @@ placeholder that search engines and LLMs can read correctly.
 - **`release` is production, and moves only when Tim asks for a release.**
   Merging to `main` is not a release. PRs into `release` come only from
   `main` ([runbook](docs/runbooks/release.md)).
-- `main` and `release` change only through PRs; rulesets enforce it, for
-  everyone ([GitHub configuration](docs/current-state/github.md)).
+- **`main` and `release` change only by merging a PR on GitHub**, never by a
+  push, and take only signed commits. Rulesets enforce it, for everyone
+  ([GitHub configuration](docs/current-state/github.md)).
+- **`staging` only receives code.** It is overwritten by every deploy and may
+  hold untidy experiments: never merge it, branch from it or open a PR from it.
 
 ## Principles
 

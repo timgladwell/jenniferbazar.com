@@ -268,9 +268,12 @@ is where that is learned and recorded. Analysis results and work discovered
 along the way go in issues, and the PR links them. Review replies answer the
 review point.
 
-- **PRs are squash-merged.** `main` gets one commit per PR, titled by the PR
-  with its number, and with the branch's commit messages as its body. The full
-  reasoning stays on the PR, which the number leads to.
+- **PRs are merged on GitHub, with a merge commit.** `main` keeps the branch's
+  own signed commits, and the merge commit leads to the PR and its reasoning.
+  `git log --first-parent` shows one line per PR.
+- **The commits are signed before the merge**, or GitHub refuses it.
+- **The title is the PR's line in the release notes.** Write it for someone
+  asking what changed on the site. The body says why.
 - **Open a draft PR for work in progress, by default.** It records what the
   branch is for and keeps it from being forgotten. Closing a draft is cheap.
 - **A fix links back to the PRs behind it**: the PR that caused the regression,
@@ -288,9 +291,9 @@ review point.
 
 ## Commits
 
-Changes are reviewed commit by commit on the branch, before the PR is
-squashed into one commit on `main`. Each commit is whole on its own and
-describes the change, not the session that produced it.
+Changes are reviewed commit by commit on the branch, and land on `main` as the
+same commits. Each commit is whole on its own and describes the change, not
+the session that produced it.
 
 - **One logical change per commit**, each one building and passing its checks.
   A logical change is one purpose, which may take several edits.

@@ -31,6 +31,5 @@ why it departs from the template.
 
 ## Post-checks
 
-- **The PR body has the section** before it merges. Once squash-merged, the
-  commit's title carries the PR number, so `git blame` on the changed lines
-  leads back to it.
+- **The PR body has the section** before it merges. `git blame` on the changed
+  lines gives the commit, and its page on GitHub links the PR.
