@@ -50,6 +50,9 @@ lists the PRs it shipped, by title; why is in the PR.
 
 ## Post-checks
 
+**Wait about a minute after the deployment succeeds.** Until then some requests
+still get the old version, so a check can fail, or pass, for the wrong reason.
+
 - The release's notes say what changed.
 - The production deployment in Cloudflare Pages succeeded.
 - https://jenniferbazar.com shows the change.
