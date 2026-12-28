@@ -41,14 +41,15 @@ placeholder that search engines and LLMs can read correctly.
 
 ```sh
 python3 -m http.server -d public   # preview at http://localhost:8000
+./deploy-staging.sh                # put this commit on staging.jenniferbazar.com
 ```
 
 ## Architecture
 
 `public/` is the site, served as is. Only jenniferbazar.com is meant to be
 found: `public/_headers` and `functions/robots.txt.js`, a Cloudflare Pages
-Function, keep crawlers off every `pages.dev` address. They go by hostname, so
-the same files are right on every branch.
+Function, keep staging and every `pages.dev` address out of search. They go by
+hostname, so the same files are right on every branch.
 
 Work merges to `main` early, in short-lived branches, squash-merged.
 Production is the `release` branch, fast-forwarded to `main` on purpose
