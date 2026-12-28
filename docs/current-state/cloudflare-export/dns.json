@@ -1,0 +1,83 @@
+[
+  {
+    "comment": null,
+    "content": "192.0.2.1",
+    "name": "www.jenniferbazar.com",
+    "priority": null,
+    "proxied": true,
+    "ttl": 1,
+    "type": "A"
+  },
+  {
+    "comment": null,
+    "content": "100::",
+    "name": "trip.jenniferbazar.com",
+    "priority": null,
+    "proxied": true,
+    "ttl": 1,
+    "type": "AAAA"
+  },
+  {
+    "comment": null,
+    "content": "jenniferbazar-com.pages.dev",
+    "name": "jenniferbazar.com",
+    "priority": null,
+    "proxied": true,
+    "ttl": 1,
+    "type": "CNAME"
+  },
+  {
+    "comment": null,
+    "content": "staging.jenniferbazar-com.pages.dev",
+    "name": "staging.jenniferbazar.com",
+    "priority": null,
+    "proxied": true,
+    "ttl": 1,
+    "type": "CNAME"
+  },
+  {
+    "comment": "null MX (RFC 7505): domain accepts no mail",
+    "content": ".",
+    "name": "jenniferbazar.com",
+    "priority": 0,
+    "proxied": false,
+    "ttl": 3600,
+    "type": "MX"
+  },
+  {
+    "comment": "revoke any DKIM key a forger might claim",
+    "content": "\"v=DKIM1; p=\"",
+    "name": "*._domainkey.jenniferbazar.com",
+    "priority": null,
+    "proxied": false,
+    "ttl": 3600,
+    "type": "TXT"
+  },
+  {
+    "comment": null,
+    "content": "\"v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s\"",
+    "name": "_dmarc.jenniferbazar.com",
+    "priority": null,
+    "proxied": false,
+    "ttl": 3600,
+    "type": "TXT"
+  },
+  {
+    "comment": null,
+    "content": "\"google-site-verification=LD3deoX-yP1QgbqLsb16UuLyAfTrnXCptECj0IuTZgk\"",
+    "name": "jenniferbazar.com",
+    "priority": null,
+    "proxied": false,
+    "ttl": 3600,
+    "type": "TXT"
+  },
+  {
+    "comment": "no server may send as @jenniferbazar.com",
+    "content": "\"v=spf1 -all\"",
+    "name": "jenniferbazar.com",
+    "priority": null,
+    "proxied": false,
+    "ttl": 3600,
+    "type": "TXT"
+  }
+]

@@ -1,0 +1,6 @@
+# How GitHub writes a release's notes: every PR merged since the last release,
+# by title. Release PRs only move `release`, so they are left out.
+changelog:
+  exclude:
+    labels:
+      - release

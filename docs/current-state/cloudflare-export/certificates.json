@@ -1,0 +1,23 @@
+[
+  {
+    "certificate_authority": "google",
+    "hosts": [
+      "jenniferbazar.com",
+      "trip.jenniferbazar.com",
+      "*.trip.jenniferbazar.com"
+    ],
+    "status": "active",
+    "type": "advanced",
+    "validity_days": 90
+  },
+  {
+    "certificate_authority": "lets_encrypt",
+    "hosts": [
+      "jenniferbazar.com",
+      "*.jenniferbazar.com"
+    ],
+    "status": "active",
+    "type": "universal",
+    "validity_days": 90
+  }
+]
