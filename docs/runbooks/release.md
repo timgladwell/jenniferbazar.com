@@ -28,7 +28,8 @@ lists the PRs it shipped, by title; why is in the PR.
 
 ## Steps
 
-1. Open the release PR:
+1. Open the release PR. Its description lists the PRs it ships, and running
+   this again brings the list up to date:
 
    ```sh
    ./release.sh

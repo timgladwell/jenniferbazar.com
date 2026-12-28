@@ -43,8 +43,15 @@ if ! git diff --quiet origin/staging "$main" -- public functions; then
   exit 1
 fi
 
+# The PR lists what it ships, as the release notes will. The dropped lines are a
+# comment, and a link to a tag that doesn't exist yet.
+notes=$(gh api -X POST 'repos/{owner}/{repo}/releases/generate-notes' \
+  -f tag_name=next-release -f target_commitish="$main" --jq .body |
+  grep -v -e '^<!--' -e '^\*\*Full Changelog')
 url=$(gh pr list --base release --head main --json url --jq '.[].url')
 if [[ -z $url ]]; then
-  url=$(gh pr create --base release --head main --label release --title "Release $(date -u +%F)" --body "")
+  url=$(gh pr create --base release --head main --label release --title "Release $(date -u +%F)" --body "$notes")
+else
+  gh pr edit "$url" --body "$notes" >/dev/null
 fi
 echo "Merge $url on GitHub, then run this again to publish the release notes."
