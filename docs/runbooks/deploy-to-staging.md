@@ -26,6 +26,9 @@ can't be seen by someone with the link.
 
 ## Post-checks
 
+**Wait about a minute after the deployment succeeds.** Until then some requests
+still get the old version, so a check can fail, or pass, for the wrong reason.
+
 - The deployment of `staging` in Cloudflare Pages succeeded, for this commit.
 - https://staging.jenniferbazar.com shows the change.
 - It is still kept out of search: the first command prints
